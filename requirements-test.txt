@@ -2,5 +2,5 @@
 
 # clean code
 black==26.10.1
-isort==4.3.21
+isort==5.13.2
 prospector[with_mypy,with_bandit]==1.20.1
