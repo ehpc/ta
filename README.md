@@ -159,7 +159,7 @@ df['bb_bbp'] = indicator_bb.bollinger_pband()
 
 # Deploy and develop (for developers)
 
-The development and playground requirements require Python 3.10 or newer.
+The development and playground requirements require Python 3.11 or newer.
 
 ```sh
 $ git clone https://github.com/bukosabino/ta.git
