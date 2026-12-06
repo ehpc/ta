@@ -1,0 +1,45 @@
+name: Inspect pip-free wheel runtimes
+on: push
+permissions:
+  contents: read
+jobs:
+  runtime:
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.8', '3.9', '3.10', '3.11']
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2dfbeb24187ea6d9bce729731cd1ba8658750f39
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build and audit the maintained controller
+        run: |
+          python -m venv "$RUNNER_TEMP/controller"
+          "$RUNNER_TEMP/controller/bin/python" -m pip install --only-binary=:all: --upgrade 'pip>=26.2' 'setuptools>=84.1' wheel build uv pip-audit
+          "$RUNNER_TEMP/controller/bin/pip-audit" --path "$("$RUNNER_TEMP/controller/bin/python" -c 'import sysconfig; print(sysconfig.get_path("purelib"))')"
+      - name: Build a universal distribution wheel
+        run: |
+          "$RUNNER_TEMP/controller/bin/python" -m build --wheel --no-isolation --outdir "$RUNNER_TEMP/dist"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install binary dependencies into pip-free runtime
+        run: |
+          python -m venv --without-pip "$RUNNER_TEMP/runtime"
+          "$RUNNER_TEMP/controller/bin/uv" pip install --python "$RUNNER_TEMP/runtime/bin/python" --only-binary :all: -r requirements-core.txt "$RUNNER_TEMP"/dist/*.whl
+      - name: Run all original tests against the installed wheel
+        run: |
+          mkdir "$RUNNER_TEMP/wheel-tests"
+          cp -R test "$RUNNER_TEMP/wheel-tests/test"
+          cd "$RUNNER_TEMP/wheel-tests"
+          "$RUNNER_TEMP/runtime/bin/python" -c 'import importlib.util, os, sysconfig, ta; assert os.path.commonpath([os.path.realpath(ta.__file__), os.path.realpath(sysconfig.get_path("purelib"))]) == os.path.realpath(sysconfig.get_path("purelib")); assert importlib.util.find_spec("pip") is None; assert importlib.util.find_spec("setuptools") is None'
+          "$RUNNER_TEMP/runtime/bin/python" -m unittest discover
+      - name: Audit all installed runtime packages
+        run: |
+          "$RUNNER_TEMP/controller/bin/pip-audit" --path "$("$RUNNER_TEMP/runtime/bin/python" -c 'import sysconfig; print(sysconfig.get_path("purelib"))')"
