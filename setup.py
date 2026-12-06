@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from distutils.core import setup
+from setuptools import setup
 
 setup(
     name="ta",
@@ -12,8 +12,9 @@ setup(
     url="https://github.com/bukosabino/ta",
     maintainer="Dario Lopez Padial (Bukosabino)",
     maintainer_email="Bukosabino@gmail.com",
+    python_requires=">=3.8",
     install_requires=[
-        "numpy",
+        "numpy>=1.22",
         "pandas",
     ],
     download_url="https://github.com/bukosabino/ta/tarball/0.7.0",
@@ -21,8 +22,10 @@ setup(
     license="The MIT License (MIT)",
     classifiers=[
         "Intended Audience :: Financial and Insurance Industry",
-        "Programming Language :: Python :: 3.6",
-        "Programming Language :: Python :: 3.7",
+        "Programming Language :: Python :: 3.8",
+        "Programming Language :: Python :: 3.9",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
         "License :: OSI Approved :: MIT License",
     ],
     project_urls={
