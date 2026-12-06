@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install --only-binary=:all: -r requirements-core.txt
+      - run: 'python -m pip install --only-binary=:all: -r requirements-core.txt'
       - run: python -m unittest discover
   developer:
     runs-on: ubuntu-latest
@@ -29,7 +29,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.10'
-      - run: python -m pip install --only-binary=:all: -r requirements-play.txt
+      - run: 'python -m pip install --only-binary=:all: -r requirements-play.txt'
       - run: make test
   audit:
     runs-on: ubuntu-latest
@@ -40,5 +40,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.10'
-      - run: python -m pip install --only-binary=:all: -r requirements-play.txt pip-audit
+      - run: 'python -m pip install --only-binary=:all: -r requirements-play.txt pip-audit'
       - run: pip-audit
