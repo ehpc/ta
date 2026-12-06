@@ -19,6 +19,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m venv "$RUNNER_TEMP/runtime"
+      - run: '"$RUNNER_TEMP/runtime/bin/python" -m pip install --upgrade pip setuptools'
       - run: '"$RUNNER_TEMP/runtime/bin/python" -m pip install --only-binary=:all: -r requirements-core.txt'
       - run: '"$RUNNER_TEMP/runtime/bin/python" -m unittest discover'
       - uses: actions/setup-python@v5
