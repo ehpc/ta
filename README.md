@@ -86,6 +86,8 @@ https://technical-analysis-library-in-python.readthedocs.io/en/latest/
 
 # How to use (Python 3)
 
+The library requires Python 3.8 or newer.
+
 ```sh
 $ pip install --upgrade ta
 ```
@@ -156,6 +158,8 @@ df['bb_bbp'] = indicator_bb.bollinger_pband()
 
 
 # Deploy and develop (for developers)
+
+The development and playground requirements require Python 3.10 or newer.
 
 ```sh
 $ git clone https://github.com/bukosabino/ta.git
